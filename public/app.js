@@ -328,6 +328,9 @@ function applyLanguage(nextLanguage) {
   language = normalizeLanguage(nextLanguage);
   localStorage.setItem(LANGUAGE_KEY, language);
   document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+  document.querySelectorAll("[data-map-terms]").forEach(link => {
+    link.href = language === "en" ? "https://site.hachile.org/terms/en/#map" : "https://site.hachile.org/terms/#map";
+  });
   document.title = t("documentTitle");
   metaDescription.content = t("description");
   document.querySelectorAll("[data-i18n]").forEach(element => { element.textContent = t(element.dataset.i18n); });
